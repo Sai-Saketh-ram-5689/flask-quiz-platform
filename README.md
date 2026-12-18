@@ -57,8 +57,8 @@ It allows teachers to create quizzes and manage questions, while students can ta
 
 Clone the repository:
 ```bash
-git clone https://github.com/Sai-Saketh-ram-5689/Quiz-App.git
-cd Quiz-App
+git clone https://github.com/Sai-Saketh-ram-5689/flask-quiz-platform.git
+cd flask-quiz-platform
 ```
 
 Create a virtual environment and install the dependencies:
