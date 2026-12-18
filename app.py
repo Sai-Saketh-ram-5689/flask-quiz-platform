@@ -1,4 +1,5 @@
 import os
+import secrets
 from flask import Flask, render_template, redirect, url_for, request, flash, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
@@ -12,7 +13,7 @@ load_dotenv()
 
 app = Flask(__name__)
 # Use environment variables when available (non-negotiable requirement)
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'a_very_secret_key')
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)  # random per run if unset: sessions reset on restart
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///quiz.db')
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
@@ -345,7 +346,7 @@ if __name__ == '__main__':
                 print('ensure_db_columns error:', e)
 
         ensure_db_columns()
-    app.run(debug=True)
+    app.run(debug=os.environ.get('FLASK_DEBUG') == '1')  # debugger only when explicitly enabled
 else:
     # When the module is imported (e.g., by the reloader), make sure the helper is available
     def ensure_db_columns():
@@ -370,6 +371,7 @@ def _ensure_columns_before_request():
     global _db_columns_checked
     if not _db_columns_checked:
         try:
+            db.create_all()  # no-op when tables exist; needed when served by gunicorn
             ensure_db_columns()
         except Exception as e:
             print('ensure_db_columns error in before_request:', e)

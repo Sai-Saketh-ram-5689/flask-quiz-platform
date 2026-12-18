@@ -59,3 +59,24 @@ Clone the repository:
 ```bash
 git clone https://github.com/Sai-Saketh-ram-5689/Quiz-App.git
 cd Quiz-App
+```
+
+Create a virtual environment and install the dependencies:
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Configure it. Copy `.env.example` to `.env` and set `SECRET_KEY` (generate one with
+`python -c "import secrets; print(secrets.token_hex(32))"`). Without it, the app uses a random key on each
+start, so everyone is logged out when it restarts. `DATABASE_URL` defaults to a local SQLite file, and
+`FLASK_DEBUG=1` turns on the debugger for local development only.
+
+Run it:
+```bash
+python app.py
+```
+
+The app creates its tables on first start and serves on http://127.0.0.1:5000. For production, use
+`gunicorn app:app` with `SECRET_KEY` set.
